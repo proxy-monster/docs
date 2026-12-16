@@ -1,0 +1,55 @@
+# proxy.monster developer documentation
+
+[proxy.monster](https://proxy.monster) is a proxy provider: rotating residential, static residential (ISP), dedicated and rotating datacenter, and rotating IPv6 proxies, over HTTP(S) and SOCKS5. Sign-up needs an e-mail address only, and you pay in crypto or by card.
+
+This repository is the developer documentation for:
+
+- the **REST API** (`https://dashboard.proxy.monster/api/v1`): buy, manage and resell proxies from your own code;
+- the **MCP server** (`https://mcp.proxy.monster/mcp`): connect Claude, ChatGPT, Cursor or any MCP client to your proxy.monster account;
+- the **proxy gateways**: how to plug your proxies into curl, Python, Node.js, Scrapy or Playwright, with rotation, sticky sessions and country targeting;
+- an **agent skill** ([`skills/proxy-monster/SKILL.md`](skills/proxy-monster/SKILL.md)) that teaches coding agents to use all of the above.
+
+## Get an API key
+
+1. Create an account on [dashboard.proxy.monster](https://dashboard.proxy.monster) (e-mail and password, no ID check) and confirm your e-mail.
+2. Top up your balance: API and MCP orders are paid from it.
+3. Open **Developers → API tokens** and create a token with the scopes you need (`read`, `orders`, `manage`, `reseller`). Tokens start with `pm_live_`.
+4. Keep it in an environment variable:
+
+```bash
+export PM_TOKEN="pm_live_..."
+curl https://dashboard.proxy.monster/api/v1/account/balance -H "Authorization: Bearer $PM_TOKEN"
+```
+
+## Contents
+
+| Page | What it covers |
+|---|---|
+| [Quick start](docs/quickstart.md) | From an API key to a first order and its proxy list, in five calls |
+| [Authentication](docs/authentication.md) | API tokens, scopes, IP allowlists |
+| [Conventions](docs/conventions.md) | JSON, money, dates, pagination, idempotency, rate limits |
+| [Errors](docs/errors.md) | Error envelope and every error code |
+| [Products](docs/products.md) | Product ids and what an order needs for each |
+| [API reference](docs/api-reference/README.md) | Every endpoint, with curl, Python and Node.js examples |
+| [Webhooks](docs/webhooks.md) | Events, delivery, retries and signature verification |
+| [Connecting to proxies](docs/proxies/connection.md) | Gateway hosts, ports, HTTP and SOCKS5, rotation, sticky sessions, country targeting |
+| [Code examples](docs/proxies/code-examples.md) | curl, Python requests, Scrapy, Playwright, Node.js |
+| [MCP server](docs/mcp/README.md) | What it does, the twelve tools, spending rules |
+| [MCP setup](docs/mcp/setup.md) | Claude Desktop, Claude Code, ChatGPT, Cursor, VS Code, Codex, Gemini CLI |
+| [Reseller API](docs/reseller.md) | Sub-users, traffic allocation, bulk orders, exports |
+| [Agent skill](skills/proxy-monster/SKILL.md) | A `SKILL.md` for Claude Code and other agents |
+| [OpenAPI description](openapi.json) | The machine-readable API description |
+
+## Links
+
+- Website: https://proxy.monster
+- Dashboard: https://dashboard.proxy.monster
+- Live API reference: https://dashboard.proxy.monster/docs/api
+- OpenAPI: https://dashboard.proxy.monster/api/v1/openapi.json
+- MCP setup page: https://proxy.monster/mcp/
+- Pricing: https://proxy.monster/pricing/
+- Contact: contact@proxy.monster
+
+## License
+
+The documentation is published under the [MIT License](LICENSE). The code samples can be copied into your own projects freely.

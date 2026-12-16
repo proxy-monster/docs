@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "proxy.monster",
+  "description": "REST API, MCP server and proxy connection docs for proxy.monster: buy and manage residential, ISP, datacenter and IPv6 proxies, generate proxy lists, rotation, sticky sessions and country targeting.",
+  "folders": ["docs", "skills"],
+  "excludeFiles": ["LICENSE"],
+  "rules": [
+    "Authenticate REST calls with 'Authorization: Bearer <API key>' against https://dashboard.proxy.monster/api/v1; read the key from an environment variable, never hard-code it.",
+    "Send a new Idempotency-Key header with every purchase (POST /orders, renewals, top-ups) and reuse it only to retry that same purchase.",
+    "Get a quote with POST /quotes (or the MCP tool get_quote) and confirm the price with the user before any order.",
+    "Amounts are integer cents of USD in objects { amount_cents, currency }; dates are ISO 8601 UTC.",
+    "Take proxy host, port, username and password from GET /services/{id} or GET /services/{id}/proxy-list, not from examples.",
+    "Residential targeting and sessions are appended to the proxy password: _country-US, _lifetime-10, _session-<id>.",
+    "Use socks5h:// for SOCKS5 so the proxy resolves domain names.",
+    "Country codes are ISO 3166-1 alpha-2: GB, not UK."
+  ]
+}
