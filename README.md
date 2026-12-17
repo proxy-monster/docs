@@ -9,6 +9,22 @@ This repository is the developer documentation for:
 - the **proxy gateways**: how to plug your proxies into curl, Python, Node.js, Scrapy or Playwright, with rotation, sticky sessions and country targeting;
 - an **agent skill** ([`skills/proxy-monster/SKILL.md`](skills/proxy-monster/SKILL.md)) that teaches coding agents to use all of the above.
 
+## Official SDKs
+
+| Language | Install | Repository |
+|---|---|---|
+| Python | `pip install proxy-monster` | [proxy-monster/proxy-monster-python](https://github.com/proxy-monster/proxy-monster-python) |
+| Node.js / TypeScript | `npm install proxy-monster` | [proxy-monster/proxy-monster-node](https://github.com/proxy-monster/proxy-monster-node) |
+
+Both wrap the REST API (products, quotes, orders, services, usage) with retries and idempotent purchases, and return ready proxy URLs for `requests`, `httpx`, `aiohttp`, `fetch`, axios and node-fetch.
+
+```python
+from proxy_monster import ProxyMonster, for_requests
+pm = ProxyMonster()  # reads PROXY_MONSTER_API_KEY or PM_TOKEN
+url = pm.proxy("SERVICE_ID", country="US", session="sticky", session_minutes=10)
+requests.get("https://api.ipify.org", proxies=for_requests(url))
+```
+
 ## Get an API key
 
 1. Create an account on [dashboard.proxy.monster](https://dashboard.proxy.monster) (e-mail and password, no ID check) and confirm your e-mail.
@@ -54,6 +70,8 @@ curl https://dashboard.proxy.monster/api/v1/account/balance -H "Authorization: B
 ## More from proxy.monster
 
 - [proxy-monster/mcp](https://github.com/proxy-monster/mcp): remote MCP server for Claude, ChatGPT and Cursor
+- [proxy-monster/proxy-monster-python](https://github.com/proxy-monster/proxy-monster-python): official Python SDK (`pip install proxy-monster`)
+- [proxy-monster/proxy-monster-node](https://github.com/proxy-monster/proxy-monster-node): official Node.js / TypeScript SDK (`npm install proxy-monster`)
 - [proxy-monster/proxy-data](https://github.com/proxy-monster/proxy-data): open data on proxy providers, KYC Index and crypto payment matrix (CC BY 4.0)
 - [proxy-monster/n8n-nodes-proxy-monster](https://github.com/proxy-monster/n8n-nodes-proxy-monster): n8n community node
 - [proxy-monster/free-proxy-list](https://github.com/proxy-monster/free-proxy-list): free HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, tested every few minutes
