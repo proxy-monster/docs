@@ -56,7 +56,7 @@ curl https://dashboard.proxy.monster/api/v1/account/balance -H "Authorization: B
 | [Reseller API](docs/reseller.md) | Sub-users, traffic allocation, bulk orders, exports |
 | [Agent skill](skills/proxy-monster/SKILL.md) | A `SKILL.md` for Claude Code and other agents |
 | [OpenAPI description](openapi.json) | The machine-readable API description |
-| [Postman collection](postman/proxy-monster.postman_collection.json) | Every endpoint, ready to import in Postman (set the `token` variable) |
+| [Postman collection](postman/proxy-monster.postman_collection.json) | Every endpoint, ready to import in Postman (set the `token` variable). Also on the [Postman API Network](https://www.postman.com/proxy-monster/proxy-monster-api) |
 
 ## Links
 
@@ -75,6 +75,7 @@ curl https://dashboard.proxy.monster/api/v1/account/balance -H "Authorization: B
 - [proxy-monster/proxy-monster-node](https://github.com/proxy-monster/proxy-monster-node): official Node.js / TypeScript SDK (`npm install proxy-monster`)
 - [proxy-monster/proxy-data](https://github.com/proxy-monster/proxy-data): open data on proxy providers, KYC Index and crypto payment matrix (CC BY 4.0)
 - [proxy-monster/n8n-nodes-proxy-monster](https://github.com/proxy-monster/n8n-nodes-proxy-monster): n8n community node
+- [proxy.monster Proxy Generator](https://apify.com/proxy-monster/apify-proxy-generator): Apify Actor
 - [proxy-monster/free-proxy-list](https://github.com/proxy-monster/free-proxy-list): free HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, tested every few minutes
 
 ## License
