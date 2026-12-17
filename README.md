@@ -50,6 +50,12 @@ curl https://dashboard.proxy.monster/api/v1/account/balance -H "Authorization: B
 - Pricing: https://proxy.monster/pricing/
 - Contact: contact@proxy.monster
 
+## More from proxy.monster
+
+- [proxy-monster/mcp](https://github.com/proxy-monster/mcp): remote MCP server for Claude, ChatGPT and Cursor
+- [proxy-monster/proxy-data](https://github.com/proxy-monster/proxy-data): open data on proxy providers, KYC Index and crypto payment matrix (CC BY 4.0)
+- [proxy-monster/free-proxy-list](https://github.com/proxy-monster/free-proxy-list): free HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, tested every few minutes
+
 ## License
 
 The documentation is published under the [MIT License](LICENSE). The code samples can be copied into your own projects freely.
