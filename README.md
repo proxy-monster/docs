@@ -19,6 +19,7 @@ This repository is the developer documentation for:
 Both wrap the REST API (products, quotes, orders, services, usage) with retries and idempotent purchases, and return ready proxy URLs for `requests`, `httpx`, `aiohttp`, `fetch`, axios and node-fetch.
 
 ```python
+import requests
 from proxy_monster import ProxyMonster, for_requests
 pm = ProxyMonster()  # reads PROXY_MONSTER_API_KEY or PM_TOKEN
 url = pm.proxy("SERVICE_ID", country="US", session="sticky", session_minutes=10)
