@@ -39,7 +39,9 @@ Setup for each client: [setup.md](setup.md).
 | `threads`, `months` | ipv6 | Threads, 1–12 months |
 | `promo_code` | all | Optional |
 
-`create_order` adds `label`, `auto_renew`, `confirm` and `idempotency_key`.
+`create_order` adds `label`, `confirm` and `idempotency_key`.
+
+Automatic renewal cannot be switched on through MCP, because a renewal may charge a saved card. `create_order` refuses `auto_renew: true` and buys nothing. The account owner can switch renewal on in the dashboard, on the page of the service.
 
 ### `generate_proxies` arguments
 
