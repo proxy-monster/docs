@@ -30,7 +30,7 @@ requests.get("https://api.ipify.org", proxies=for_requests(url))
 
 1. Create an account on [dashboard.proxy.monster](https://dashboard.proxy.monster) (e-mail and password, no ID check) and confirm your e-mail.
 2. Top up your balance: API and MCP orders are paid from it.
-3. Open **Developers → API tokens** and create a token with the scopes you need (`read`, `orders`, `manage`, `reseller`). Tokens start with `pm_live_`.
+3. Open **Developers → API tokens** and create a token with the scopes you need (`read`, `orders`, `manage`, `reseller`). Tokens start with `pm_live_`. The `orders` and `reseller` scopes let a token pay from your balance: we ask you to confirm it is you and to choose [spending limits](docs/authentication.md#spending-limits), or no limit.
 4. Keep it in an environment variable:
 
 ```bash
@@ -43,7 +43,7 @@ curl https://dashboard.proxy.monster/api/v1/account/balance -H "Authorization: B
 | Page | What it covers |
 |---|---|
 | [Quick start](docs/quickstart.md) | From an API key to a first order and its proxy list, in five calls |
-| [Authentication](docs/authentication.md) | API tokens, scopes, IP allowlists |
+| [Authentication](docs/authentication.md) | API tokens, scopes, spending limits, IP allowlists |
 | [Conventions](docs/conventions.md) | JSON, money, dates, pagination, idempotency, rate limits |
 | [Errors](docs/errors.md) | Error envelope and every error code |
 | [Products](docs/products.md) | Product ids and what an order needs for each |

@@ -6,7 +6,7 @@ Same endpoint everywhere: `https://mcp.proxy.monster/mcp`. Clients with connecto
 
 1. Open **Settings → Connectors** and choose **Add custom connector**.
 2. Name it `proxy.monster` and paste `https://mcp.proxy.monster/mcp` as the server URL.
-3. Connect, then sign in with your proxy.monster account in the window that opens. Leave spending off unless you want Claude to buy.
+3. Connect, then sign in with your proxy.monster account in the window that opens. Leave payments off unless you want Claude to buy. If you allow them, we ask you to confirm it is you and to choose your limits.
 
 Custom connectors depend on your Claude plan; on Team and Enterprise, an owner adds them for the organisation.
 
@@ -117,6 +117,12 @@ Any client that speaks MCP over HTTP (streamable HTTP transport) works. Give it 
 | Symptom | Fix |
 |---|---|
 | `401` / the client keeps asking to sign in | The key is wrong, revoked, or not sent: check the header, or remove the key and use the sign-in window. |
-| `create_order` refuses to buy | Spending is off for this connection: allow it in the dashboard, or use `create_topup_link` and order from the dashboard. |
+| `create_order` or `renew_service` refuses to buy, or `get_quote` returns no `quote_id` | Payments are off for this connection. Allow them in the dashboard (we ask you to confirm it is you and to choose your limits), or order from the dashboard yourself. |
+| `spending_paused` | We have paused purchases through AI assistants for the moment. There is nothing to change on your side: try again later, or order from the dashboard. |
+| A tool fails right after an update of the server | Your client may have kept the older tool list. Disconnect and reconnect it. |
+| `spend_limit_exceeded` | The purchase is above the maximum per order or per 24 hours set for this connection or API key. Nothing was bought. Raise the limit in the dashboard, or buy less. |
+| `quote_expired` | The quote is older than 10 minutes, was already used, or is unknown. Nothing new was bought. If an earlier call may have gone through, look at your services first; otherwise ask for a new quote. |
+| `purchase_unconfirmed` | This purchase was already started and its result is not known yet. Look at your services and balance before buying again. |
+| `price_changed` | The price moved after the quote. Nothing was bought. Ask for a new quote. |
 | `insufficient_balance` | Top up the balance (`create_topup_link`), then ask again. |
 | The connection disappeared | It expires after 30 days without use: connect again. |

@@ -686,7 +686,7 @@ console.log(await resp.json());
 | 400 | `validation_error`, `invalid_json`, `idempotency_key_required` |
 | 401 | `unauthorized` |
 | 402 | `insufficient_balance` |
-| 403 | `insufficient_scope` |
+| 403 | `insufficient_scope`, `spend_limit_exceeded` |
 | 404 | `not_found` |
 | 409 | `action_not_supported`, `idempotency_in_progress` |
 | 422 | `quote_refused`, `idempotency_key_reused` |
@@ -845,7 +845,7 @@ console.log(await resp.json());
 | 400 | `validation_error`, `invalid_json`, `idempotency_key_required` |
 | 401 | `unauthorized` |
 | 402 | `insufficient_balance` |
-| 403 | `insufficient_scope` |
+| 403 | `insufficient_scope`, `spend_limit_exceeded` |
 | 404 | `not_found` |
 | 409 | `action_not_supported`, `idempotency_in_progress` |
 | 422 | `quote_refused`, `idempotency_key_reused` |

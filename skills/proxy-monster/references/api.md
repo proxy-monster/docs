@@ -6,7 +6,7 @@
 - Money: `{ "amount_cents": 1250, "currency": "USD" }`. Dates: ISO 8601 UTC.
 - Lists: `data`, `has_more`, `next_cursor`; pass `limit` and `cursor`.
 - Purchases (`POST /orders`, `/services/{id}/renew`, `/services/{id}/top-up`, reseller sub-users and traffic moves) need an `Idempotency-Key` header.
-- Errors: `{ "error": { "code", "message", "details", "request_id" } }`. Key codes: `insufficient_balance` (402), `insufficient_scope` (403), `out_of_stock` (409), `service_preparing` (409), `rate_limited` (429, honour `Retry-After`).
+- Errors: `{ "error": { "code", "message", "details", "request_id" } }`. Key codes: `insufficient_balance` (402), `insufficient_scope` (403), `spend_limit_exceeded` (403, above the limit set on the token, nothing bought), `out_of_stock` (409), `service_preparing` (409), `rate_limited` (429, honour `Retry-After`).
 
 ## Main endpoints
 
@@ -15,7 +15,7 @@
 | `GET /account/balance` | Balance |
 | `GET /products` | Catalogue and prices |
 | `POST /quotes` | Exact price, buys nothing |
-| `POST /orders` | Buy (scope `orders`) |
+| `POST /orders` | Buy (scope `orders`), no `quote_id` needed |
 | `GET /services` | The user's services |
 | `GET /services/{id}` | Status and `access` (host, ports, username, password) |
 | `GET /services/{id}/proxy-list` | Lines: `format`, `protocol`, `country`, `state`, `city`, `session`, `session_minutes`, `quantity`, `output` |

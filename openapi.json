@@ -932,7 +932,7 @@
       "post": {
         "operationId": "createOrder",
         "summary": "Place an order",
-        "description": "Buys one product and pays it from your balance at once. Returns 402 insufficient_balance when the balance does not cover it. Replays with the same Idempotency-Key return the first response and never buy twice.",
+        "description": "Buys one product and pays it from your balance at once. Returns 402 insufficient_balance when the balance does not cover it. Replays with the same Idempotency-Key return the first response and never buy twice. Returns 403 spend_limit_exceeded, with nothing bought, when it goes over a spending limit you set on the token.",
         "tags": [
           "Orders"
         ],
@@ -1039,7 +1039,7 @@
             }
           },
           "403": {
-            "description": "`insufficient_scope`",
+            "description": "`insufficient_scope`, `spend_limit_exceeded`",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/RequestId"
@@ -1999,6 +1999,16 @@
             }
           },
           {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "description": "unlimited only, United States: internet service provider (ISP) name, letters, digits, dots and underscores. Refused for other products.",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
             "name": "session",
             "in": "query",
             "required": false,
@@ -2018,6 +2028,20 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 1440
+            }
+          },
+          {
+            "name": "gateway",
+            "in": "query",
+            "required": false,
+            "description": "Gateway products: entry point to put in the lines. default = the usual host; eu = gw-eu.proxy.monster. Same credentials and ports. Absent = the gateway saved on the service (access.gateway, default unless changed). access.gateways lists what it offers; another value is refused.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "default",
+                "eu",
+                "asia"
+              ]
             }
           }
         ],
@@ -2332,7 +2356,7 @@
       "post": {
         "operationId": "renewService",
         "summary": "Renew a service",
-        "description": "Extends a service and pays the renewal from your balance.",
+        "description": "Extends a service and pays the renewal from your balance. Returns 403 spend_limit_exceeded, with nothing bought, when it goes over a spending limit you set on the token.",
         "tags": [
           "Services"
         ],
@@ -2444,7 +2468,7 @@
             }
           },
           "403": {
-            "description": "`insufficient_scope`",
+            "description": "`insufficient_scope`, `spend_limit_exceeded`",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/RequestId"
@@ -2489,7 +2513,7 @@
             }
           },
           "422": {
-            "description": "`quote_refused`, `idempotency_key_reused`",
+            "description": "`quote_refused`, `order_refused`, `idempotency_key_reused`",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/RequestId"
@@ -2540,7 +2564,7 @@
       "post": {
         "operationId": "topUpService",
         "summary": "Add traffic",
-        "description": "Adds traffic (GB) to a residential plan and pays it from your balance.",
+        "description": "Adds traffic (GB) to a residential plan and pays it from your balance. Returns 403 spend_limit_exceeded, with nothing bought, when it goes over a spending limit you set on the token.",
         "tags": [
           "Services"
         ],
@@ -2652,7 +2676,7 @@
             }
           },
           "403": {
-            "description": "`insufficient_scope`",
+            "description": "`insufficient_scope`, `spend_limit_exceeded`",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/RequestId"
@@ -7083,7 +7107,7 @@
       "post": {
         "operationId": "createBulkOrder",
         "summary": "Bulk order",
-        "description": "Buys several static products at once, each with its own label and external reference, paid from your balance in one go.",
+        "description": "Buys several static products at once, each with its own label and external reference, paid from your balance in one go. Returns 403 spend_limit_exceeded, with nothing bought, when it goes over a spending limit you set on the token.",
         "tags": [
           "Reseller"
         ],
@@ -7200,7 +7224,7 @@
             }
           },
           "403": {
-            "description": "`insufficient_scope`, `reseller_required`",
+            "description": "`insufficient_scope`, `spend_limit_exceeded`, `reseller_required`",
             "headers": {
               "Request-Id": {
                 "$ref": "#/components/headers/RequestId"
@@ -8349,12 +8373,28 @@
             "type": "string"
           },
           "unit_price": {
+            "description": "Price of one unit; per month for isp, datacenter and ipv6, whatever the term.",
             "$ref": "#/components/schemas/Money"
           },
+          "months": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Term in months (isp, datacenter, ipv6); null for the other products."
+          },
           "subtotal": {
+            "description": "quantity × unit_price × months, before discounts.",
             "$ref": "#/components/schemas/Money"
           },
           "discount": {
+            "description": "reseller_discount + promo_discount + term_discount.",
             "$ref": "#/components/schemas/Money"
           },
           "reseller_discount": {
@@ -8362,6 +8402,13 @@
           },
           "promo_discount": {
             "$ref": "#/components/schemas/Money"
+          },
+          "term_discount": {
+            "description": "Discount for paying several months at once (isp: 3 months 10 %, 6 months 15 %). Not combined with a promo code or a reseller discount: the largest applies.",
+            "$ref": "#/components/schemas/Money"
+          },
+          "term_discount_pct": {
+            "type": "number"
           },
           "total": {
             "$ref": "#/components/schemas/Money"
@@ -8387,6 +8434,13 @@
               "null"
             ]
           },
+          "promo_not_combined": {
+            "description": "A valid promo code that was not applied because a larger term or reseller discount took its place.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "promo_error": {
             "description": "Why the promo code was not applied (the quote stays valid without it).",
             "type": [
@@ -8404,14 +8458,18 @@
           "quantity",
           "unit",
           "unit_price",
+          "months",
           "subtotal",
           "discount",
           "reseller_discount",
           "promo_discount",
+          "term_discount",
+          "term_discount_pct",
           "total",
           "period_days",
           "description",
           "promo_code",
+          "promo_not_combined",
           "promo_error",
           "quoted_at"
         ],
@@ -8465,6 +8523,11 @@
             "$ref": "#/components/schemas/Money"
           },
           "discount": {
+            "description": "Every discount of the invoice: promo code, reseller, term.",
+            "$ref": "#/components/schemas/Money"
+          },
+          "term_discount": {
+            "description": "Part of `discount` given for paying 3 or 6 months at once.",
             "$ref": "#/components/schemas/Money"
           },
           "total": {
@@ -8551,6 +8614,7 @@
           "error",
           "subtotal",
           "discount",
+          "term_discount",
           "total",
           "items",
           "created_at",
@@ -9008,7 +9072,7 @@
         "type": "object",
         "properties": {
           "host": {
-            "description": "Gateway host (gateway products); null for dedicated IPs (see the proxy list).",
+            "description": "Gateway host (gateway products), following the saved gateway; null for dedicated IPs (see the proxy list).",
             "type": [
               "string",
               "null"
@@ -9065,6 +9129,31 @@
             "items": {
               "type": "string"
             }
+          },
+          "gateway": {
+            "type": "string",
+            "description": "Gateway saved on the service: default, or the id of one of gateways. host is that gateway's host. Change it with PATCH /services/{id} {\"gateway\": …}."
+          },
+          "gateways": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Value of the gateway parameter of the proxy list."
+                },
+                "host": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "host"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Other entry points of this gateway, same credentials and ports (e.g. id eu, host gw-eu.proxy.monster). Empty when there is none."
           }
         },
         "required": [
@@ -9072,7 +9161,9 @@
           "ports",
           "username",
           "password",
-          "ip_allowlist"
+          "ip_allowlist",
+          "gateway",
+          "gateways"
         ],
         "additionalProperties": false
       },
@@ -9386,6 +9477,11 @@
             "$ref": "#/components/schemas/Money"
           },
           "discount": {
+            "description": "Every discount of the invoice: promo code, reseller, term.",
+            "$ref": "#/components/schemas/Money"
+          },
+          "term_discount": {
+            "description": "Part of `discount` given for paying 3 or 6 months at once.",
             "$ref": "#/components/schemas/Money"
           },
           "total": {
@@ -9466,6 +9562,7 @@
           "status",
           "subtotal",
           "discount",
+          "term_discount",
           "total",
           "refunded",
           "items",
@@ -10832,9 +10929,21 @@
               },
               "months": {
                 "default": 1,
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 24
+                "description": "Term in months: 1, 3 (10 % off) or 6 (15 % off). The discount is not combined with a promo code or a reseller discount: the largest applies.",
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 1
+                  },
+                  {
+                    "type": "number",
+                    "const": 3
+                  },
+                  {
+                    "type": "number",
+                    "const": 6
+                  }
+                ]
               },
               "country": {
                 "description": "ISO 3166-1 alpha-2 country code (GB, not UK).",
@@ -10863,9 +10972,9 @@
               },
               "months": {
                 "default": 1,
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 12
+                "description": "Term in months: 1 (the only one sold).",
+                "type": "number",
+                "const": 1
               },
               "country": {
                 "description": "ISO 3166-1 alpha-2 country code (GB, not UK).",
@@ -10922,9 +11031,9 @@
               },
               "months": {
                 "default": 1,
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 12
+                "description": "Term in months: 1 (the only one sold).",
+                "type": "number",
+                "const": 1
               }
             },
             "required": [
@@ -10969,7 +11078,7 @@
                 ]
               },
               "auto_renew": {
-                "description": "Renew automatically from the balance before expiry (default false for API orders).",
+                "description": "Renew automatically before expiry: from the balance, then from the card saved for automatic payments, if there is one (default false for API orders).",
                 "type": "boolean"
               },
               "promo_code": {
@@ -11014,6 +11123,15 @@
           },
           "auto_renew": {
             "type": "boolean"
+          },
+          "gateway": {
+            "description": "Gateway products: entry point saved on the service (proxy lists, dashboard, MCP). One of access.gateways, or default.",
+            "type": "string",
+            "enum": [
+              "default",
+              "eu",
+              "asia"
+            ]
           }
         }
       },
@@ -11021,11 +11139,24 @@
         "type": "object",
         "properties": {
           "months": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 24
+            "description": "isp: 1, 3 (10 % off) or 6 (15 % off); datacenter and ipv6: 1. Default: the current term of the service (the last one paid), even when an unpaid renewal invoice for another term is open: that invoice is then cancelled.",
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 1
+              },
+              {
+                "type": "number",
+                "const": 3
+              },
+              {
+                "type": "number",
+                "const": 6
+              }
+            ]
           },
           "days": {
+            "description": "unlimited and rotating_datacenter: a term of the product, in days. Default: the current term.",
             "type": "integer",
             "minimum": 1,
             "maximum": 365
@@ -11332,6 +11463,11 @@
       "message": "This token does not have the scope this endpoint requires."
     },
     {
+      "code": "spend_limit_exceeded",
+      "status": 403,
+      "message": "This purchase is above the spending limit set for this API key or connection. Nothing was bought."
+    },
+    {
       "code": "reseller_required",
       "status": 403,
       "message": "The reseller programme is not enabled on this account."
@@ -11380,6 +11516,16 @@
       "code": "conflict",
       "status": 409,
       "message": "The resource changed meanwhile. Reload it and retry."
+    },
+    {
+      "code": "price_changed",
+      "status": 409,
+      "message": "The price is no longer the quoted one. Nothing was bought. Ask for a new quote."
+    },
+    {
+      "code": "quote_expired",
+      "status": 409,
+      "message": "This quote has expired, was already used, or does not exist. Nothing was bought. Ask for a new quote."
     },
     {
       "code": "out_of_stock",

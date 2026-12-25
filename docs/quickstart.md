@@ -4,7 +4,7 @@ From zero to a working proxy list in five calls. Every call below uses `https://
 
 ## 1. Create a token
 
-In your [dashboard](https://dashboard.proxy.monster), open **Developers → API tokens**, create a token with the `read` and `orders` scopes, and keep it in an environment variable:
+In your [dashboard](https://dashboard.proxy.monster), open **Developers → API tokens**, create a token with the `read` and `orders` scopes, and keep it in an environment variable. Because `orders` lets the token pay from your balance, we ask you to confirm it is you and to choose [spending limits](authentication.md#spending-limits), or no limit.
 
 ```bash
 export PM_TOKEN="pm_live_..."

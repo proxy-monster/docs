@@ -25,6 +25,7 @@ Errors use one envelope. Use `code` in your logic (it is stable), show `message`
 | 403 | `email_not_verified` | Confirm the e-mail address of this account before creating API tokens or webhook endpoints. |
 | 403 | `ip_not_allowed` | This token cannot be used from this IP address. |
 | 403 | `insufficient_scope` | This token does not have the scope this endpoint requires. |
+| 403 | `spend_limit_exceeded` | This purchase is above the spending limit set for this API key or connection. Nothing was bought. |
 | 403 | `reseller_required` | The reseller programme is not enabled on this account. |
 | 404 | `not_found` | Resource not found. |
 | 405 | `method_not_allowed` | Method not allowed on this path. |
@@ -35,6 +36,8 @@ Errors use one envelope. Use `code` in your logic (it is stable), show `message`
 | 402 | `insufficient_balance` | Your balance does not cover this order. Top up your balance and retry. |
 | 409 | `idempotency_in_progress` | A request with this Idempotency-Key is still being processed. Retry in a few seconds. |
 | 409 | `conflict` | The resource changed meanwhile. Reload it and retry. |
+| 409 | `price_changed` | The price is no longer the quoted one. Nothing was bought. Ask for a new quote. |
+| 409 | `quote_expired` | This quote has expired, was already used, or does not exist. Nothing was bought. Ask for a new quote. |
 | 409 | `out_of_stock` | Not enough stock for this order right now. |
 | 409 | `service_preparing` | This service is being prepared. Its access details will be available shortly. |
 | 409 | `service_not_active` | This service is not active. |
@@ -56,8 +59,10 @@ Errors use one envelope. Use `code` in your logic (it is stable), show `message`
 
 - **400**: fix the request; retrying the same request will fail again.
 - **401 / 403**: check the token, its scopes and its IP allowlist.
+- **403 `spend_limit_exceeded`**: nothing was bought. `details.limit` says which limit was reached (`per_order` or `per_24_hours`), with `details.maximum` and `details.requested`. Buy less, or raise the limit in the dashboard, then send the order again with a new `Idempotency-Key`. See [Spending limits](authentication.md#spending-limits).
 - **402 `insufficient_balance`**: top up the balance in the dashboard, then retry with the same `Idempotency-Key`.
 - **409**: the state does not allow the action right now; read the code (`out_of_stock`, `service_preparing`, ...).
+- **409 `price_changed` / `quote_expired`**: only for purchases made from a quote through the [MCP server](mcp/README.md#quote-then-buy). REST API orders need no `quote_id`.
 - **429**: wait for `Retry-After` seconds.
 - **500 / 503**: retry later with back-off, with the same `Idempotency-Key` for purchases.
 

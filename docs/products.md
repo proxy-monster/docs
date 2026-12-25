@@ -4,12 +4,12 @@ Every order names one product id. `GET /products` returns the live catalogue wit
 
 | Product id | What it is | Billed by | Order fields |
 |---|---|---|---|
-| `residential` | Rotating residential proxies: real home IPs, country / state / city targeting, rotating or sticky sessions | GB of traffic, never expires | `gb` |
+| `residential` | Rotating residential proxies: real home IPs, country targeting, rotating or sticky sessions | GB of traffic, never expires | `gb` |
 | `unlimited` | Unlimited residential traffic at a fixed speed | speed × days | `mbps`, `days` (1, 7, 30, 60, or 0 for a 1-hour plan at 200 Mbps) |
-| `isp` | Static residential (ISP) IPs, yours for the period | IP per month | `quantity`, `country` (required), `months` (1–24) |
-| `datacenter` | Dedicated datacenter IPv4, used by you alone | IP per month | `quantity`, `country`, `months` (1–12) |
+| `isp` | Static residential (ISP) IPs, yours for the period | IP per month | `quantity`, `country` (required), `months` (1, 3 or 6) |
+| `datacenter` | Dedicated datacenter IPv4, used by you alone | IP per month | `quantity`, `country` (required), `months` (1) |
 | `rotating_datacenter` | Rotating datacenter pool, unlimited threads and bandwidth | plan | `days` (1, 7 or 30) |
-| `ipv6` | Rotating IPv6, billed by concurrent thread | thread per month | `threads`, `months` (1–12) |
+| `ipv6` | Rotating IPv6, billed by concurrent thread | thread per month | `threads`, `months` (1) |
 | `mobile` | Mobile proxies | — | Not orderable yet (`coming_soon: true`) |
 
 Every order also accepts `label`, `external_ref`, `auto_renew`, `promo_code` and `whitelist_ips`. See [Place an order](api-reference/orders.md#place-an-order).

@@ -30,14 +30,16 @@ proxy.monster sells rotating residential, static ISP, dedicated and rotating dat
 
 1. Find out what the user needs: pool (residential, isp, datacenter, rotating_datacenter, ipv6, unlimited), country, quantity, rotating or sticky.
 2. Check what they already have: `list_services` / `GET /services`, and the balance with `get_account` / `GET /account/balance`.
-3. To buy: get a quote first (`get_quote` / `POST /quotes`), show the configuration and the total, and wait for an explicit yes.
-4. Only after that yes, order (`create_order` with `confirm: true` / `POST /orders`) with a new idempotency key. If the balance is short, give the top-up link (`create_topup_link`) instead.
+3. To buy or renew: get a quote first (`get_quote` / `POST /quotes`), show the configuration and the total, and wait for an explicit yes. Over MCP, `get_quote` also prices a renewal (`service_id`, optional `months` or `days`).
+4. Only after that yes, buy with a new idempotency key. Over MCP: `create_order` or `renew_service` with the `quote_id` of that quote and `confirm: true`. Over REST: `POST /orders` or `POST /services/{id}/renew`, no `quote_id`. If the balance is short, give the top-up link (`create_topup_link`) instead.
 5. When the service is `active`, get proxy lines (`generate_proxies` / `GET /services/{id}/proxy-list`) and a code sample (`get_code_sample`), or write code from [references/proxies.md](references/proxies.md).
 
 ## Rules
 
 - Never spend without an explicit yes from the user for that purchase and that price, in this conversation.
 - Use one new idempotency key per purchase; reuse it only to retry that same purchase.
+- An MCP quote is valid for 10 minutes, for one purchase, at exactly the price shown. On `price_changed` or `quote_expired`, that call bought nothing: get a new quote, show the new price and ask again. If an earlier call may have gone through (time-out, lost answer), first repeat it with its own idempotency key or check `list_services`, so as not to buy twice.
+- Payments are off until the account owner allows them, and the owner may set a maximum per order and per 24 hours. On `spend_limit_exceeded`, nothing was bought: tell the user which limit was reached. Do not split the order to get around it.
 - Proxy passwords, proxy lines and API tokens are secrets: show them only to the account owner, never write them into committed files; read them from environment variables in code.
 - Take hosts, ports and credentials from the user's own service (API or MCP), not from examples.
 - Countries are ISO 3166-1 alpha-2 codes: `GB`, not `UK`.
@@ -56,7 +58,7 @@ proxy.monster sells rotating residential, static ISP, dedicated and rotating dat
 
 User: "Give me 20 US residential proxies for my Python scraper."
 
-1. `get_account` → balance and spending permission.
+1. `get_account` → balance, spending permission and limits.
 2. `list_services` → an active residential service exists with traffic left.
 3. `generate_proxies` with `service_id`, `country: "US"`, `count: 20`, `format: "url"`.
 4. Return the lines to the user and a `requests` snippet that cycles through them, reading the lines from a file or an environment variable rather than hard-coding them.

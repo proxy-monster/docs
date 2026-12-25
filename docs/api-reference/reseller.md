@@ -1478,7 +1478,7 @@ Buys several static products at once, each with its own label and external refer
 | `items` | array of object | yes | One order per line; paid together from the balance (all or nothing on the payment). |
 | `items[].label` | string \| null | no | Your name for the service (shown in lists and the dashboard). |
 | `items[].external_ref` | string \| null | no | Your own reference (e.g. your customer's order id); returned on the order and in webhooks. |
-| `items[].auto_renew` | boolean | no | Renew automatically from the balance before expiry (default false for API orders). |
+| `items[].auto_renew` | boolean | no | Renew automatically before expiry: from the balance, then from the card saved for automatic payments, if there is one (default false for API orders). |
 | `items[].promo_code` | string \| null | no |  |
 | `items[].whitelist_ips` | array of string | no | IPs (or CIDR ranges) allowed to use the proxies without a password, set at delivery. Products without IP authorisation ignore it. |
 
@@ -1622,7 +1622,7 @@ console.log(await resp.json());
 | 400 | `validation_error`, `invalid_json`, `idempotency_key_required` |
 | 401 | `unauthorized` |
 | 402 | `insufficient_balance` |
-| 403 | `insufficient_scope`, `reseller_required` |
+| 403 | `insufficient_scope`, `spend_limit_exceeded`, `reseller_required` |
 | 409 | `out_of_stock`, `idempotency_in_progress` |
 | 422 | `quote_refused`, `order_refused`, `idempotency_key_reused` |
 | 429 | `rate_limited` |
