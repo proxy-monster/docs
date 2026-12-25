@@ -10450,6 +10450,28 @@
             ],
             "additionalProperties": false,
             "description": "Gateway credentials of this sub-user; host is null while the gateway address is being prepared."
+          },
+          "usage_days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "day",
+                "bytes"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Traffic used per UTC day, last 30 days (days without traffic are left out)."
           }
         },
         "required": [
@@ -10461,7 +10483,8 @@
           "low_traffic_mb",
           "last_synced_at",
           "created_at",
-          "access"
+          "access",
+          "usage_days"
         ],
         "additionalProperties": false
       },

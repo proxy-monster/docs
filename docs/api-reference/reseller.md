@@ -461,7 +461,13 @@ console.log(await resp.json());
     },
     "username": "string",
     "password": "string"
-  }
+  },
+  "usage_days": [
+    {
+      "day": "string",
+      "bytes": 1
+    }
+  ]
 }
 ```
 
@@ -487,6 +493,9 @@ console.log(await resp.json());
 | `access.ports.socks5` | integer \| null |  |
 | `access.username` | string \| null |  |
 | `access.password` | string \| null |  |
+| `usage_days` | array of object | Traffic used per UTC day, last 30 days (days without traffic are left out). |
+| `usage_days[].day` | string |  |
+| `usage_days[].bytes` | integer |  |
 
 </details>
 
@@ -578,7 +587,13 @@ console.log(await resp.json());
     },
     "username": "string",
     "password": "string"
-  }
+  },
+  "usage_days": [
+    {
+      "day": "string",
+      "bytes": 1
+    }
+  ]
 }
 ```
 
@@ -604,6 +619,9 @@ console.log(await resp.json());
 | `access.ports.socks5` | integer \| null |  |
 | `access.username` | string \| null |  |
 | `access.password` | string \| null |  |
+| `usage_days` | array of object | Traffic used per UTC day, last 30 days (days without traffic are left out). |
+| `usage_days[].day` | string |  |
+| `usage_days[].bytes` | integer |  |
 
 </details>
 
@@ -1011,7 +1029,13 @@ console.log(await resp.json());
     },
     "username": "string",
     "password": "string"
-  }
+  },
+  "usage_days": [
+    {
+      "day": "string",
+      "bytes": 1
+    }
+  ]
 }
 ```
 
@@ -1037,6 +1061,9 @@ console.log(await resp.json());
 | `access.ports.socks5` | integer \| null |  |
 | `access.username` | string \| null |  |
 | `access.password` | string \| null |  |
+| `usage_days` | array of object | Traffic used per UTC day, last 30 days (days without traffic are left out). |
+| `usage_days[].day` | string |  |
+| `usage_days[].bytes` | integer |  |
 
 </details>
 
@@ -1129,7 +1156,13 @@ console.log(await resp.json());
     },
     "username": "string",
     "password": "string"
-  }
+  },
+  "usage_days": [
+    {
+      "day": "string",
+      "bytes": 1
+    }
+  ]
 }
 ```
 
@@ -1155,6 +1188,9 @@ console.log(await resp.json());
 | `access.ports.socks5` | integer \| null |  |
 | `access.username` | string \| null |  |
 | `access.password` | string \| null |  |
+| `usage_days` | array of object | Traffic used per UTC day, last 30 days (days without traffic are left out). |
+| `usage_days[].day` | string |  |
+| `usage_days[].bytes` | integer |  |
 
 </details>
 
