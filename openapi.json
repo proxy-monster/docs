@@ -1978,7 +1978,8 @@
             "schema": {
               "type": "string",
               "pattern": "^[A-Za-z]{2}$"
-            }
+            },
+            "description": "Exit country for gateway products, ISO 3166-1 alpha-2, e.g. DE. An unknown code is refused. A country without an available IP still gives a line, and the gateway then answers 502."
           },
           {
             "name": "state",
@@ -9212,7 +9213,8 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Settings that were ignored, usually empty. targeting_ignored_with_ip_auth: format=host_port carries no credentials, so targeting and sticky sessions do not apply. targeting_ignored_static_ips: isp and datacenter services list their own IPs, so targeting and sessions do not apply."
           }
         },
         "required": [

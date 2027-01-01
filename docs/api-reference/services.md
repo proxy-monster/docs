@@ -448,7 +448,7 @@ Builds a ready-to-use proxy list in the format, protocol and targeting you choos
 | `protocol` | query | `http` \| `https` \| `socks5` | no | https = TLS to the proxy itself (residential). Default `http`. |
 | `output` | query | `json` \| `txt` \| `csv` | no | json, or a file: txt (one line per proxy) or csv. Default `json`. |
 | `quantity` | query | integer | no | Gateway products: number of lines (default 1; sticky sessions get one id per line). |
-| `country` | query | string | no |  |
+| `country` | query | string | no | Exit country for gateway products, ISO 3166-1 alpha-2, e.g. DE. An unknown code is refused. A country without an available IP still gives a line, and the gateway then answers 502. |
 | `state` | query | string | no |  |
 | `city` | query | string | no |  |
 | `session` | query | `rotating` \| `sticky` | no |  |
@@ -517,7 +517,7 @@ console.log(await resp.json());
 | `protocol` | `http` \| `https` \| `socks5` |  |
 | `count` | integer |  |
 | `lines` | array of string |  |
-| `warnings` | array of string |  |
+| `warnings` | array of string | Settings that were ignored, usually empty. `targeting_ignored_with_ip_auth`: `format=host_port` carries no credentials, so targeting and sticky sessions do not apply. `targeting_ignored_static_ips`: isp and datacenter services list their own IPs, so targeting and sessions do not apply. |
 
 </details>
 
